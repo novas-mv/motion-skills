@@ -8,34 +8,46 @@ description: >
   wants an interface to feel smoother, snappier, "more polished" or "less janky"; asks about
   easing curves, cubic-bezier, springs, timing or durations; adds hover, press, open/close or
   enter/exit animations to an app; asks to use GSAP or Motion for UI; or reviews why an animation
-  feels slow, floaty, stiff or cheap. Not for scroll effects and marketing-page showpieces (use
+  feels slow, floaty, stiff or cheap. Has a Calm dialect (no overshoot, 4 px travel, 400 ms
+  cap) for luxury, editorial or staff UI, and reads a project's own motion profile first. Not for scroll effects and marketing-page showpieces (use
   animated-site-modules) or rendered video clips (use product-motion).
 ---
 
 # Micro-motion
 
 Small motion on controls and state changes, done the same way every time. This skill gives you
-one set of tokens, ten recipes, and a page to check them in the browser.
+principles, two token dialects (Default and Calm), ten recipes, and a page to check them in the
+browser.
 
 The timing table matches impeccable's `animate` reference, so the two skills agree. impeccable
 decides *whether* and *where* motion belongs. This skill says *how* to build it.
 
 ## How to use this skill
 
-1. **Find the job first.** Motion on a control must acknowledge an action, show a state change,
+0. **Find the project's motion profile first.** Look for `motion-profile*.md` at the project
+   root or in `.claude/`. If the project uses a design-system package or gem, also look in that
+   package for `docs/motion-profile.md` or `docs/motion.md` (`bundle info <gem> --path`,
+   `node_modules/<pkg>/`). A profile names the dialect, the project's own token names, extra
+   bans and which surfaces it covers (a `Covers:` line). **The profile wins over this skill.**
+   If there are several, use the one that covers the surface you work on. With no profile, use
+   the Default dialect unless the brief asks for calm.
+1. **Find the job first.** Read `references/principles.md`. Motion on a control must acknowledge an action, show a state change,
    or keep the user oriented through a layout change. If none applies, do not animate it.
 2. **Pick the runtime** with `references/runtime.md`. Default: CSS transitions, then the Web
    Animations API (WAAPI). Use Motion or GSAP only when the project already has it, or when the
    recipe says CSS cannot do the job (layout animation, exit animation in React, pointer follow).
-3. **Install the tokens** from `references/tokens.md` in the project's own token file. Map them
-   to the existing names if the project already has motion tokens. Never mix two easing sets.
+3. **Install the tokens** for the chosen dialect from `references/tokens.md` in the project's
+   own token file. Map them to the existing names if the project already has motion tokens.
+   Never mix two easing sets or two dialects.
 4. **Build from the recipe** in `references/recipes.md`. Each one lists the tokens, the
-   properties to animate, the interruption rule and the reduced-motion rule.
+   properties to animate, the interruption rule, the reduced-motion rule and a **Calm** line.
 5. **Check it** with `references/checklist.md`, and in the live page: open `demo/index.html`
-   from this skill folder in a browser. Use its slow-motion switch (5x) and its reduced-motion
-   switch. Look at the motion slowed down before you say it feels right.
+   from this skill folder in a browser. Use its slow-motion switch (5x), its reduced-motion
+   switch and its Calm switch. Look at the motion slowed down before you say it feels right.
 
 ## Rules that matter most
+
+These are the Default dialect. The Calm dialect is stricter: see `tokens.md` → Calm.
 
 - **Fast.** Feedback is 100-150 ms. Most state changes are 150-250 ms. Nothing a user triggers
   often goes over 300 ms. A slow animation reads as a slow app.
@@ -52,11 +64,14 @@ decides *whether* and *where* motion belongs. This skill says *how* to build it.
   menus, modals or anything a user opens many times a day.
 - **Reduced motion keeps meaning.** Remove travel, scale and parallax. Keep short opacity and
   colour changes so state is still clear.
+- **No motion nobody caused.** Nothing animates on first load; the app frame holds still; errors
+  just appear. See `references/principles.md`.
 
 ## Files
 
-- `references/tokens.md`: durations, cubic-bezier curves, spring presets, in CSS, Motion and GSAP
+- `references/principles.md`: 22 rules on when motion runs, what moves, how, and making it work
+- `references/tokens.md`: Default and Calm dialects: durations, curves, springs, in CSS, Motion and GSAP
 - `references/runtime.md`: CSS vs WAAPI vs Motion vs GSAP, and how each handles interruption
 - `references/recipes.md`: the ten micro-interaction recipes
 - `references/checklist.md`: review checklist and common faults
-- `demo/index.html`: live check page, no dependencies (CSS and WAAPI)
+- `demo/index.html`: live check page, no dependencies (CSS and WAAPI), with a Calm switch

@@ -1,6 +1,6 @@
 # Micro-interaction recipes
 
-Ten recipes. Each gives the job, the tokens, then CSS, Motion and GSAP versions. Tokens are from
+Ten recipes. Each gives the job, the tokens, then CSS, Motion and GSAP versions, then a **Calm** line for the Calm dialect. Tokens are from
 `tokens.md` (`ease.out` etc. in JS). Every recipe is live in `../demo/index.html`.
 
 Contents: 1 button press · 2 toggle switch · 3 dropdown / menu · 4 modal / dialog · 5 sheet /
@@ -29,6 +29,8 @@ btn.addEventListener("pointerdown", () => gsap.to(btn, { scale: 0.97, duration: 
 ```
 
 **Reduced motion:** keep it. A 3% scale is not travel. **Fault to avoid:** a bounce on release.
+
+**Calm:** press scale .94 on `--t-quick` `--ease-settle` for a stepper; for other buttons colour only (`--t-fast`). No hover lift.
 
 ---
 
@@ -59,6 +61,8 @@ gsap.to(thumb, { x: on ? 20 : 0, duration: dur.springSnappy, ease: "springSnappy
 
 **Interrupt:** fast double-click must turn the thumb around mid-way. CSS transition and Motion do
 this; never use `@keyframes` here.
+
+**Calm:** no spring. Thumb and track on `--t-calm` `--ease-settle`; the thumb's travel is the toggle's own width, which is allowed (it is the control's origin).
 
 ---
 
@@ -98,6 +102,8 @@ open ? tl.timeScale(1).play() : tl.timeScale(1.4).reverse(); // 1.4x = exit fast
 
 **Faults:** scaling from the centre; a slide distance over 8 px; staggering menu items (it delays
 the item the user wants).
+
+**Calm:** no scale. The panel's shape grows **vertically** from the edge that faces its field with `clip-path: inset(0 0 100% 0)` → `inset(0)`, full width, `--t-grow` `--ease-settle`; content fades in 120 ms later over 200 ms. Close: content out in 100 ms, then the shape shrinks back in `--t-calm` `--ease-exit`.
 
 ---
 
@@ -141,6 +147,8 @@ const tl = gsap.timeline({ paused: true })
 **Focus:** move focus into the dialog at the start of the open, not after it ends. Return focus
 to the trigger on close.
 
+**Calm:** no scale. Panel fades in place with at most `--motion-drift` (4 px) of rise, `--t-calm` `--ease-settle`; out `--t-calm-out` `--ease-exit`. On phones prefer a sheet (recipe 5).
+
 ---
 
 ## 5. Sheet / drawer
@@ -171,6 +179,8 @@ gsap.fromTo(sheet, { xPercent: 100 }, { xPercent: 0, duration: dur.springGentle,
 
 **Swipe to close:** close on distance *or* speed (over 120 px or over 500 px/s). If it does not
 close, spring back with `snappy`.
+
+**Calm:** no spring. In `--t-edge` `--ease-edge` (380 ms), out `--t-edge-out` `--ease-exit` (266 ms); the scrim fades with the panel.
 
 ---
 
@@ -209,6 +219,8 @@ gsap.to(toast, { autoAlpha: 0, scale: 0.96, duration: dur.fast, ease: "in", onCo
 
 **Timing:** keep it on screen at least 4 s plus 1 s per 30 words; pause the timer on hover and
 focus.
+
+**Calm:** no slide. Fade in place, `--t-calm` `--ease-settle` in, `--t-calm-out` `--ease-exit` out. Other toasts still close the gap.
 
 ---
 
@@ -262,6 +274,8 @@ Flip.from(state, { targets: list.children, duration: dur.springSnappy, ease: "sp
 
 **Bulk:** for more than about 20 items at once, skip FLIP and just fade the list.
 
+**Calm:** no stagger, no spring. Siblings close the gap in `--t-calm` `--ease-settle`. A changed row warms (its fill eases to a soft accent and back) and its state mark settles `scale(.6)` → 1 in `--t-calm`.
+
 ---
 
 ## 8. Tab indicator
@@ -299,6 +313,8 @@ gsap.to(indicator, { x: tab.offsetLeft, scaleX: tab.offsetWidth, duration: dur.s
 **Content:** cross-fade the panel (`--dur-fast` out, `--dur-base` in). Slide the panel only if
 the tabs are swipeable.
 
+**Calm:** no spring. One real pill or line glides on `--t-calm` `--ease-settle`; the tab bar itself holds still and options never fade their own fill. Place it without a glide on load.
+
 ---
 
 ## 9. Accordion / disclosure
@@ -335,6 +351,8 @@ gsap.to(panel, { height: open ? "auto" : 0, duration: open ? dur.slow : dur.base
 
 **Fault:** content inside fading in with a stagger. Just let it be revealed.
 
+**Calm:** open `--t-calm` `--ease-settle`, close `--t-calm-out` `--ease-exit`. Chevron turns on the same timing.
+
 ---
 
 ## 10. Copy / success confirmation
@@ -370,11 +388,14 @@ gsap.timeline()
 
 **Also:** announce it for screen readers (`aria-live="polite"`: "Copied").
 
+**Calm:** tick fades in over `--t-quick` and settles `scale(.6)` → 1 over `--t-calm`, `--ease-settle`. No bouncy spring.
+
 ---
 
 ## Error shake (bonus, one-shot)
 
 Only for a failed submit, never on every keystroke. 3 cycles, 4 px, 300 ms, `@keyframes`.
+**Calm:** allowed only for a wrong PIN or code (3 × 100 ms, ±6 px). Other errors appear without motion.
 Reduced motion: no shake; show the error colour and message only.
 
 ```css

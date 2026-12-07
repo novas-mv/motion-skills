@@ -27,6 +27,17 @@ with slow motion on (5x) at least once.
 - [ ] **Performance.** No dropped frames on a mid-range phone in the browser's performance
       panel. `will-change` only while animating.
 
+- [ ] **Profile.** If the project has a motion profile, every value and ban in it is followed.
+- [ ] **No motion nobody caused.** Nothing moves on first load or on a refresh that changed
+      nothing; indicators are placed without a glide on load.
+- [ ] **Frame holds still.** Tab bar, top bar and step trail do not fade or slide with the page.
+
+### Calm dialect, also check
+
+- [ ] Nothing runs over 400 ms; nothing travels over 4 px (edge panels and pages excepted).
+- [ ] No scale-on-open, no overshoot or spring, no stagger, no pulse, no hover lift.
+- [ ] Toasts fade in place; dropdowns grow by `clip-path` from the field edge.
+
 ## Common faults and fixes
 
 | It feels | Usual cause | Fix |
@@ -39,3 +50,5 @@ with slow motion on (5x) at least once.
 | from nowhere | scale from centre on a menu | `transform-origin` at the trigger |
 | busy | stagger on menus, or several things moving at once | one moving thing per interaction |
 | page jumps | animating `height` / `margin` | `grid-template-rows` or FLIP |
+| snaps with no transition | a `var(--ease-x)` that is not defined drops the whole declaration | define the token in `:root` |
+| "gimmicky", "not luxury" | scale-on-open, overshoot, fade-ups on load | switch the surface to the Calm dialect |
