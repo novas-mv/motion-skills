@@ -1,0 +1,19 @@
+{
+  "name": "motion-skills",
+  "owner": { "name": "novas-mv" },
+  "metadata": {
+    "description": "Claude Code skills for web and UI motion: micro-interactions, easing and springs, and animated website effects"
+  },
+  "plugins": [
+    {
+      "name": "micro-motion",
+      "source": "./plugins/micro-motion",
+      "description": "Easing, duration and spring tokens plus 10 micro-interaction recipes in CSS, Motion and GSAP, with a live check page"
+    },
+    {
+      "name": "animated-site-modules",
+      "source": "./plugins/animated-site-modules",
+      "description": "30 animated website effects (scroll, hover, click, ambient) as a reference library with when-to-use rules and re-theme recipes"
+    }
+  ]
+}
