@@ -1,5 +1,23 @@
 # motion-skills
 
+> **This repo has moved to [novas-mv/skills](https://github.com/novas-mv/skills).**
+> Both plugins below are there now, with our other Claude Code plugins. New updates go there only.
+> To switch:
+>
+> ```bash
+> claude plugin marketplace add novas-mv/skills
+> ```
+>
+> ```bash
+> claude plugin install micro-motion@novas
+> ```
+>
+> ```bash
+> claude plugin install animated-site-modules@novas
+> ```
+>
+> Your old install from this repo keeps working, but it gets no more updates.
+
 Claude Code skills for web and UI motion.
 
 | Plugin | What it does |
